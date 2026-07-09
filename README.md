@@ -82,3 +82,16 @@ src/
 - **SCSS** — co-located `*.module.scss`; abstracts auto-injected (do not add `@use 'abstracts'`).
 
 See `.cursor/rules/` and `.cursor/README.md` for full AI/coding conventions.
+
+## AI-assisted development (assessment)
+
+| Doc | Purpose |
+|-----|---------|
+| [tool-workflow.md](tool-workflow.md) | How Cursor was used |
+| [ai-prompts/](ai-prompts/) | Curated development prompts |
+| [tool-specific/cursor-workflow/](tool-specific/cursor-workflow/) | Cursor project context |
+| [reflection.md](reflection.md) | Lessons learned |
+| [final-ai-usage-summary.md](final-ai-usage-summary.md) | AI usage metrics |
+| [pr-description.md](pr-description.md) | Submission PR template |
+
+See [`.cursor/README.md`](.cursor/README.md) for live Cursor configuration (rules, prompts, skills).

@@ -1,5 +1,7 @@
 # Cursor AI Configuration — support-ticket-management (Next.js)
 
+> Assessment submission docs: see repo root `tool-workflow.md`, `ai-prompts/`, `tool-specific/cursor-workflow/`.
+
 This directory configures how Cursor AI behaves in the `fe-nextjs` project.
 Three building blocks work together:
 
