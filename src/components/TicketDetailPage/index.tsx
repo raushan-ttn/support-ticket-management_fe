@@ -1,40 +1,65 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import TicketDetailCard from '@/components/common/TicketDetailCard';
-import mockData from '@/data/ticket-detail.json';
 import TicketStats from './dependencies/TicketStats';
-import { TICKET_STATUS_SLUG, toTicketStatus, type TicketStatus } from '@/types/ticket';
+import { fromApiStatus, ticketRowToDetailItem } from '@/lib/ticket-mappers';
+import { useGetTicketByIdQuery, useGetTicketsQuery } from '@/services/ticket-api';
+import { TICKET_STATUS_SLUG, type TicketStatus } from '@/types/ticket';
 import styles from './ticket-detail-page.module.scss';
 
 interface TicketDetailPageProps {
-  readonly ticketId?: number;
+  readonly ticketId: string;
 }
 
 const DURATION_OPTIONS = ['Last 1 Month', 'Last 3 Months', 'Last 6 Months', 'Last 1 Year'];
 
 export default function TicketDetailPage({ ticketId }: TicketDetailPageProps) {
   const router = useRouter();
-  const [selectedIdx, setSelectedIdx] = useState(() => {
-    if (typeof ticketId !== 'number') return 0;
-    const idx = mockData.tickets.findIndex((t) => t.id === ticketId);
-    return idx >= 0 ? idx : 0;
-  });
-  const [duration, setDuration] = useState(mockData.duration);
+  const [duration, setDuration] = useState(DURATION_OPTIONS[2]);
 
-  const tickets = mockData.tickets;
-  const comments = mockData.comments;
-  const ticketIds = tickets.map((t) => t.id);
-  const selectedTicket = tickets[selectedIdx];
-  const activeStatus = selectedTicket ? toTicketStatus(selectedTicket.status) : undefined;
+  const listQuery = useGetTicketsQuery({ page: 1, limit: 100 });
+  const ticketQuery = useGetTicketByIdQuery(ticketId, { skip: !ticketId });
+
+  const openStats = useGetTicketsQuery({ status: 'OPEN', page: 1, limit: 1 });
+  const inProgressStats = useGetTicketsQuery({ status: 'IN_PROGRESS', page: 1, limit: 1 });
+  const closedStats = useGetTicketsQuery({ status: 'CLOSED', page: 1, limit: 1 });
+
+  const ticketIds = useMemo(
+    () => listQuery.data?.tickets.map((t) => t.id) ?? [ticketId],
+    [listQuery.data?.tickets, ticketId],
+  );
+
+  const selectedIdx = Math.max(0, ticketIds.indexOf(ticketId));
+  const selectedTicket = ticketQuery.data ? ticketRowToDetailItem(ticketQuery.data) : null;
+  const activeStatus = ticketQuery.data ? fromApiStatus(ticketQuery.data.status) : undefined;
+
+  const stats = {
+    open: openStats.data?.total ?? 0,
+    inProgress: inProgressStats.data?.total ?? 0,
+    closed: closedStats.data?.total ?? 0,
+  };
 
   function handlePrev() {
-    setSelectedIdx((prev) => Math.max(0, prev - 1));
+    if (selectedIdx <= 0) return;
+    const prevId = ticketIds[selectedIdx - 1];
+    if (!prevId) return;
+    router.push(`/tickets/${prevId}`);
   }
 
   function handleNext() {
-    setSelectedIdx((prev) => Math.min(tickets.length - 1, prev + 1));
+    if (selectedIdx >= ticketIds.length - 1) return;
+    const nextId = ticketIds[selectedIdx + 1];
+    if (!nextId) return;
+    router.push(`/tickets/${nextId}`);
+  }
+
+  function handleSelectTicket(idx: number) {
+    const id = ticketIds[idx];
+    if (!id) return;
+    router.push(`/tickets/${id}`);
   }
 
   function handleStatSelect(status: TicketStatus) {
@@ -43,7 +68,6 @@ export default function TicketDetailPage({ ticketId }: TicketDetailPageProps) {
 
   return (
     <div className={styles.page}>
-      {/* Page header row */}
       <div className={styles.pageHeader}>
         <h1 className={styles.pageTitle}>My Tickets</h1>
         <div className={styles.durationWrapper}>
@@ -63,26 +87,26 @@ export default function TicketDetailPage({ ticketId }: TicketDetailPageProps) {
         </div>
       </div>
 
-      {/* Stats row */}
-      <TicketStats
-        stats={mockData.stats}
-        active={activeStatus}
-        onSelect={handleStatSelect}
-      />
+      <TicketStats stats={stats} active={activeStatus} onSelect={handleStatSelect} />
 
-      {/* Ticket detail card */}
-      {selectedTicket ? (
+      {ticketQuery.isLoading && <p className={styles.empty}>Loading ticket…</p>}
+      {ticketQuery.isError && (
+        <p className={styles.empty}>
+          Failed to load ticket. <Link href="/tickets">Back to tickets</Link>
+        </p>
+      )}
+      {!ticketQuery.isLoading && !ticketQuery.isError && !selectedTicket && (
+        <p className={styles.empty}>No ticket found.</p>
+      )}
+      {selectedTicket && (
         <TicketDetailCard
           ticket={selectedTicket}
-          comments={comments}
           ticketIds={ticketIds}
           selectedIdx={selectedIdx}
           onPrev={handlePrev}
           onNext={handleNext}
-          onSelectTicket={setSelectedIdx}
+          onSelectTicket={handleSelectTicket}
         />
-      ) : (
-        <p className={styles.empty}>No ticket found.</p>
       )}
     </div>
   );

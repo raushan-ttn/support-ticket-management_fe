@@ -2,7 +2,7 @@ import Link from 'next/link';
 import styles from './ticket-list-item.module.scss';
 
 export interface TicketListItemData {
-  readonly id: number;
+  readonly id: string;
   readonly category: string;
   readonly title: string;
   readonly createdAt: string;
@@ -18,11 +18,15 @@ function formatDate(iso: string): string {
   }).format(new Date(iso));
 }
 
+function shortId(id: string): string {
+  return id.length > 8 ? id.slice(0, 8) : id;
+}
+
 export default function TicketListItem({ id, category, title, createdAt }: TicketListItemProps) {
   return (
     <Link href={`/tickets/${id}`} className={styles.item}>
       <span className={styles.meta}>
-        #{id} - {category}
+        #{shortId(id)} - {category}
       </span>
       <span className={styles.title}>{title}</span>
       <span className={styles.date}>Created On: {formatDate(createdAt)}</span>

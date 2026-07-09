@@ -53,3 +53,94 @@
   text-transform: uppercase;
   color: $color-gray-400;
 }
+
+.control {
+  width: 100%;
+  font-size: $font-size-sm;
+  color: $color-gray-900;
+  border: 1px solid $color-gray-200;
+  border-radius: $radius-sm;
+  padding: $space-1 $space-2;
+  background: $color-white;
+}
+
+.assignRow {
+  display: flex;
+  gap: $space-2;
+  align-items: center;
+  width: 100%;
+}
+
+.assignButton {
+  flex-shrink: 0;
+  font-size: $font-size-xs;
+  padding: $space-1 $space-2;
+  border-radius: $radius-sm;
+  border: 1px solid $color-primary;
+  background: $color-primary;
+  color: $color-white;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.error {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-error;
+}
+
+.attachmentList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.attachmentItem {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.attachmentThumbLink {
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.attachmentThumb {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: $radius-sm;
+  border: 1px solid $color-gray-200;
+  display: block;
+}
+
+.attachmentMeta {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  min-width: 0;
+}
+
+.attachmentName {
+  font-size: $font-size-sm;
+  color: $color-primary;
+  text-decoration: none;
+  @include truncate;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.attachmentSize {
+  font-size: $font-size-xs;
+  color: $color-gray-500;
+}

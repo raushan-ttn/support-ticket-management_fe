@@ -4,8 +4,10 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import StatCard from '@/components/common/StatCard';
 import TicketListItem from '@/components/common/TicketListItem';
-import mockData from '@/data/my-tickets.json';
-import { TICKET_STATUS, TICKET_STATUS_SLUG, toTicketStatus, type TicketStatus } from '@/types/ticket';
+import CreateTicketForm from '@/components/TicketsPage/dependencies/CreateTicketForm';
+import { ticketRowToListItem, toApiStatus } from '@/lib/ticket-mappers';
+import { useGetTicketsQuery } from '@/services/ticket-api';
+import { TICKET_STATUS, TICKET_STATUS_SLUG, type TicketStatus } from '@/types/ticket';
 import styles from './TicketsPage.module.scss';
 
 interface TicketsPageProps {
@@ -23,26 +25,38 @@ const STAT_CARDS: { key: TicketStatus; label: string }[] = [
 export default function TicketsPage({ statusFilter }: TicketsPageProps) {
   const router = useRouter();
   const [searchTerm, setSearchTerm] = useState('');
-  const [duration, setDuration] = useState(mockData.duration);
+  const [duration, setDuration] = useState(DURATION_OPTIONS[2]);
+  const [showCreate, setShowCreate] = useState(false);
 
-  const filteredTickets = mockData.tickets.filter((ticket) => {
-    const ticketStatus = toTicketStatus(ticket.status);
-    const matchesFilter = statusFilter ? ticketStatus === statusFilter : true;
-    const matchesSearch = ticket.title.toLowerCase().includes(searchTerm.toLowerCase());
-    return matchesFilter && matchesSearch;
+  const listQuery = useGetTicketsQuery({
+    status: statusFilter ? toApiStatus(statusFilter) : undefined,
+    search: searchTerm.trim() || undefined,
+    page: 1,
+    limit: 50,
   });
+
+  const openStats = useGetTicketsQuery({ status: 'OPEN', page: 1, limit: 1 });
+  const inProgressStats = useGetTicketsQuery({ status: 'IN_PROGRESS', page: 1, limit: 1 });
+  const closedStats = useGetTicketsQuery({ status: 'CLOSED', page: 1, limit: 1 });
+
+  const stats: Record<TicketStatus, number> = {
+    [TICKET_STATUS.OPEN]: openStats.data?.total ?? 0,
+    [TICKET_STATUS.IN_PROGRESS]: inProgressStats.data?.total ?? 0,
+    [TICKET_STATUS.CLOSED]: closedStats.data?.total ?? 0,
+  };
+
+  const tickets = listQuery.data?.tickets ?? [];
 
   function handleStatCardClick(key: TicketStatus) {
     if (statusFilter === key) {
-      router.push('/tickets'); // toggle off → show all
+      router.push('/tickets');
     } else {
-      router.push(`/tickets/status/${TICKET_STATUS_SLUG[key]}`); // navigate to filtered URL
+      router.push(`/tickets/status/${TICKET_STATUS_SLUG[key]}`);
     }
   }
 
   return (
     <div className={styles.page}>
-      {/* Page header */}
       <div className={styles.pageHeader}>
         <div className={styles.titleGroup}>
           <button
@@ -72,12 +86,11 @@ export default function TicketsPage({ statusFilter }: TicketsPageProps) {
         </div>
       </div>
 
-      {/* Stat cards */}
       <div className={styles.statsRow}>
         {STAT_CARDS.map(({ key, label }) => (
           <StatCard
             key={key}
-            count={mockData.stats[key]}
+            count={stats[key]}
             label={label}
             isActive={statusFilter === key}
             onClick={() => handleStatCardClick(key)}
@@ -85,7 +98,6 @@ export default function TicketsPage({ statusFilter }: TicketsPageProps) {
         ))}
       </div>
 
-      {/* Search */}
       <div className={styles.searchWrapper}>
         <input
           type="search"
@@ -95,23 +107,38 @@ export default function TicketsPage({ statusFilter }: TicketsPageProps) {
           onChange={(e) => setSearchTerm(e.target.value)}
           aria-label="Search tickets"
         />
+        <button
+          type="button"
+          className={styles.backButton}
+          onClick={() => setShowCreate((prev) => !prev)}
+          aria-expanded={showCreate}
+        >
+          {showCreate ? 'Hide form' : 'New ticket'}
+        </button>
       </div>
 
-      {/* Ticket list */}
+      {showCreate && <CreateTicketForm />}
+
       <div className={styles.ticketList}>
-        {filteredTickets.length > 0 ? (
-          filteredTickets.map((ticket) => (
-            <TicketListItem
-              key={ticket.id}
-              id={ticket.id}
-              category={ticket.category}
-              title={ticket.title}
-              createdAt={ticket.createdAt}
-            />
-          ))
-        ) : (
+        {listQuery.isLoading && <p className={styles.empty}>Loading tickets…</p>}
+        {listQuery.isError && <p className={styles.empty}>Failed to load tickets.</p>}
+        {!listQuery.isLoading && !listQuery.isError && tickets.length === 0 && (
           <p className={styles.empty}>No tickets found.</p>
         )}
+        {!listQuery.isLoading &&
+          !listQuery.isError &&
+          tickets.map((ticket) => {
+            const item = ticketRowToListItem(ticket);
+            return (
+              <TicketListItem
+                key={item.id}
+                id={item.id}
+                category={item.category}
+                title={item.title}
+                createdAt={item.createdAt}
+              />
+            );
+          })}
       </div>
     </div>
   );

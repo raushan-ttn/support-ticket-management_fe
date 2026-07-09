@@ -89,10 +89,13 @@
   box-shadow: $shadow-sm;
   padding: $space-3 $space-4;
   margin-bottom: $space-4;
+  display: flex;
+  align-items: center;
+  gap: $space-3;
 }
 
 .searchInput {
-  width: 100%;
+  flex: 1;
   border: none;
   outline: none;
   font-size: $font-size-sm;

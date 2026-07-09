@@ -1,34 +1,30 @@
-import type { CommentData } from '@/components/common/CommentSection/dependencies/Comment';
 import CommentSection from '@/components/common/CommentSection';
-import TicketDetail, {
-  type TicketDetailItem,
-} from './dependencies/TicketDetail';
+import TicketDetail, { type TicketDetailItem } from './dependencies/TicketDetail';
 import styles from './ticket-detail-card.module.scss';
 
 interface TicketDetailCardProps {
   readonly ticket: TicketDetailItem;
-  readonly comments: CommentData[];
-  readonly ticketIds: number[];
+  readonly ticketIds: string[];
   readonly selectedIdx: number;
   readonly onPrev: () => void;
   readonly onNext: () => void;
   readonly onSelectTicket: (idx: number) => void;
 }
 
+function shortId(id: string): string {
+  return id.length > 8 ? id.slice(0, 8) : id;
+}
+
 export default function TicketDetailCard({
   ticket,
-  comments,
   ticketIds,
   selectedIdx,
   onPrev,
   onNext,
   onSelectTicket,
 }: TicketDetailCardProps) {
-  const ticketComments = comments.filter((c) => c.ticketId === ticket.id);
-
   return (
     <div className={styles.card}>
-      {/* Card navigation header */}
       <div className={styles.navHeader}>
         <div className={styles.navLeft}>
           <button
@@ -51,7 +47,7 @@ export default function TicketDetailCard({
             >
               {ticketIds.map((id, idx) => (
                 <option key={id} value={idx}>
-                  #{id}
+                  #{shortId(id)}
                 </option>
               ))}
             </select>
@@ -80,14 +76,13 @@ export default function TicketDetailCard({
         </div>
       </div>
 
-      {/* Two-column body */}
       <div className={styles.body}>
         <div className={styles.leftPanel}>
           <TicketDetail ticket={ticket} />
         </div>
         <div className={styles.divider} aria-hidden="true" />
         <div className={styles.rightPanel}>
-          <CommentSection comments={ticketComments} />
+          <CommentSection ticketId={ticket.id} />
         </div>
       </div>
     </div>
