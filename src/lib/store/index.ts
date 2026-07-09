@@ -4,6 +4,7 @@ import authReducer from './authSlice';
 import '@/services/auth-api';
 import '@/services/ticket-api';
 import '@/services/comment-api';
+import '@/services/attachment-api';
 
 export const makeStore = () =>
   configureStore({

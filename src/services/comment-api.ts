@@ -1,69 +1,70 @@
 import { API_ENDPOINTS } from '@/constants/api-endpoints';
-import { getListItems } from '@/lib/list-response';
+import { unwrapApiData } from '@/lib/unwrap-api-data';
 import { baseApi } from '@/services/baseApi';
+import {
+  commentRowSchema,
+  createCommentSchema,
+  type CommentRow,
+  type CreateCommentFormValues,
+} from '@/types/comment';
+import { z } from 'zod';
 
-export interface Comment {
-  id: number;
-  ticketId: number;
-  content: string;
-  authorId: string;
-  authorName?: string;
-  createdAt: string;
+export type { CommentRow };
+
+export interface CreateCommentPayload extends CreateCommentFormValues {
+  ticketId: string;
+  files?: File[];
 }
 
-export interface CommentsResponse {
-  data: Comment[];
+function parseCommentList(response: unknown): CommentRow[] {
+  const unwrapped = unwrapApiData(response);
+  return z.array(commentRowSchema).parse(unwrapped);
 }
 
-export interface CreateCommentPayload {
-  ticketId: number;
-  content: string;
-}
-
-export interface DeleteCommentPayload {
-  ticketId: number;
-  commentId: number;
+function parseCommentRow(response: unknown): CommentRow {
+  return commentRowSchema.parse(unwrapApiData(response));
 }
 
 export const commentApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    getComments: builder.query<CommentsResponse, number>({
-      query: (ticketId) => ({ url: API_ENDPOINTS.COMMENTS.BY_TICKET(ticketId) }),
-      providesTags: (result, _err, ticketId) => {
-        const comments = getListItems<Comment>(result);
-        return [
-          ...comments.map(({ id }) => ({ type: 'Comment' as const, id })),
-          { type: 'Comment', id: `LIST-${ticketId}` },
-        ];
-      },
+    getComments: builder.query<CommentRow[], string>({
+      query: (ticketId) => ({ url: API_ENDPOINTS.COMMENTS.LIST(ticketId) }),
+      transformResponse: (response: unknown) => parseCommentList(response),
+      providesTags: (result, _err, ticketId) => [
+        ...(result ?? []).map(({ id }) => ({ type: 'Comment' as const, id })),
+        { type: 'Comment', id: `LIST-${ticketId}` },
+      ],
     }),
 
-    createComment: builder.mutation<Comment, CreateCommentPayload>({
-      query: ({ ticketId, content }) => ({
-        url: API_ENDPOINTS.COMMENTS.BY_TICKET(ticketId),
-        method: 'POST',
-        body: { content },
-      }),
+    createComment: builder.mutation<CommentRow, CreateCommentPayload>({
+      query: ({ ticketId, files, ...rest }) => {
+        const payload = createCommentSchema.parse(rest);
+        if (files?.length) {
+          const body = new FormData();
+          body.append('message', payload.message);
+          files.forEach((file) => body.append('files', file));
+          return { url: API_ENDPOINTS.COMMENTS.CREATE(ticketId), method: 'POST', body };
+        }
+        return {
+          url: API_ENDPOINTS.COMMENTS.CREATE(ticketId),
+          method: 'POST',
+          body: payload,
+        };
+      },
+      transformResponse: (response: unknown) => parseCommentRow(response),
       invalidatesTags: (_result, _err, { ticketId }) => [
         { type: 'Comment', id: `LIST-${ticketId}` },
       ],
     }),
 
-    deleteComment: builder.mutation<void, DeleteCommentPayload>({
+    getCommentById: builder.query<CommentRow, { ticketId: string; commentId: string }>({
       query: ({ ticketId, commentId }) => ({
-        url: API_ENDPOINTS.COMMENTS.BY_ID(ticketId, commentId),
-        method: 'DELETE',
+        url: API_ENDPOINTS.COMMENTS.GET_SINGLE(ticketId, commentId),
       }),
-      invalidatesTags: (_result, _err, { ticketId, commentId }) => [
-        { type: 'Comment', id: commentId },
-        { type: 'Comment', id: `LIST-${ticketId}` },
-      ],
+      transformResponse: (response: unknown) => parseCommentRow(response),
+      providesTags: (_result, _err, { commentId }) => [{ type: 'Comment', id: commentId }],
     }),
   }),
 });
 
-export const {
-  useGetCommentsQuery,
-  useCreateCommentMutation,
-  useDeleteCommentMutation,
-} = commentApi;
+export const { useGetCommentsQuery, useCreateCommentMutation, useGetCommentByIdQuery } = commentApi;

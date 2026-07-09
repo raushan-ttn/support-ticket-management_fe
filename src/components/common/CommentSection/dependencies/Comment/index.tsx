@@ -1,8 +1,8 @@
 import styles from './comment.module.scss';
 
 export interface CommentData {
-  readonly id: number;
-  readonly ticketId: number;
+  readonly id: string;
+  readonly ticketId: string;
   readonly authorName: string;
   readonly content: string;
   readonly createdAt: string;
@@ -34,7 +34,7 @@ function getInitials(name: string): string {
 }
 
 export default function Comment({ comment }: CommentProps) {
-  const initials = getInitials(comment.authorName);
+  const initials = getInitials(comment.authorName || 'U');
   const timestamp = formatTimestamp(comment.createdAt);
 
   return (

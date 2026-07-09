@@ -13,13 +13,11 @@
 }
 
 .logoText {
-  display: flex;
-  flex-direction: column;
   font-size: $font-size-xl;
   font-weight: $font-weight-bold;
   color: $color-white;
   letter-spacing: 0.05em;
-  line-height: $line-height-tight;
+  white-space: nowrap;
 }
 
 .logoIcon {

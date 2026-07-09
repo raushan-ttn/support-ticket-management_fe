@@ -55,10 +55,7 @@ export default function LoginForm() {
   return (
     <div className={styles.page}>
       <div className={styles.logo}>
-        <div className={styles.logoText}>
-          <span>TO THE</span>
-          <span>NEW</span>
-        </div>
+        <span className={styles.logoText}>TO THE NEW</span>
         <TtnLogoIcon className={styles.logoIcon} />
       </div>
 

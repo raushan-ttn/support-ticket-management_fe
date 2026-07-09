@@ -88,3 +88,10 @@
     cursor: default;
   }
 }
+
+.empty {
+  margin: 0;
+  padding: $space-2 0;
+  font-size: $font-size-sm;
+  color: $color-gray-400;
+}

@@ -8,5 +8,5 @@ interface Props {
 
 export default async function Page({ params }: Props) {
   const { id } = await params;
-  return <TicketDetailPage ticketId={Number(id)} />;
+  return <TicketDetailPage ticketId={id} />;
 }

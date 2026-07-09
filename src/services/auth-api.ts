@@ -1,6 +1,8 @@
 import { setAuthCookieAction } from '@/actions/auth-actions';
 import { API_ENDPOINTS } from '@/constants/api-endpoints';
+import { unwrapApiData } from '@/lib/unwrap-api-data';
 import type { AuthUser, LoginPayload, LoginResponse } from '@/types/auth';
+import { authUserSchema, loginResponseSchema } from '@/types/auth';
 import { baseApi } from '@/services/baseApi';
 
 export const authApi = baseApi.injectEndpoints({
@@ -13,29 +15,13 @@ export const authApi = baseApi.injectEndpoints({
         skipAuth: true,
       }),
       transformResponse: (response: unknown): LoginResponse => {
-        if (!response || typeof response !== 'object') {
-          return response as unknown as LoginResponse;
-        }
-        let candidate = response as Record<string, unknown>;
-        // Peel up to two levels of { data: ... } envelope (handles backends that return
-        // { data: { token, user } } even when sibling keys prevent the tmsFetch parse unwrap,
-        // or double-wrapped responses).
-        for (let i = 0; i < 2; i += 1) {
-          const inner = candidate.data;
-          if (inner && typeof inner === 'object') {
-            candidate = inner as Record<string, unknown>;
-          } else {
-            break;
-          }
-        }
-        return candidate as unknown as LoginResponse;
+        return loginResponseSchema.parse(unwrapApiData(response));
       },
       async onQueryStarted(_arg, { queryFulfilled }) {
         try {
           const { data } = await queryFulfilled;
-          const token = (data as Partial<LoginResponse> | undefined)?.token;
-          if (token) {
-            await setAuthCookieAction(token);
+          if (data.token) {
+            await setAuthCookieAction(data.token);
           }
         } catch {
           // Login failed — cookie is not set.
@@ -45,6 +31,9 @@ export const authApi = baseApi.injectEndpoints({
 
     getMe: builder.query<AuthUser, void>({
       query: () => ({ url: API_ENDPOINTS.AUTH.ME }),
+      transformResponse: (response: unknown): AuthUser => {
+        return authUserSchema.parse(unwrapApiData(response));
+      },
     }),
   }),
 });

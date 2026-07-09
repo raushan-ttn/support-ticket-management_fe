@@ -1,53 +1,72 @@
 'use client';
 
 import { useState } from 'react';
-import Comment, { type CommentData } from './dependencies/Comment';
+import Comment from './dependencies/Comment';
+import { useCreateCommentMutation, useGetCommentsQuery } from '@/services/comment-api';
 import styles from './comment-section.module.scss';
 
 interface CommentSectionProps {
-  readonly comments: CommentData[];
+  readonly ticketId: string;
 }
 
-export default function CommentSection({ comments: initialComments }: CommentSectionProps) {
-  const [comments, setComments] = useState<CommentData[]>(initialComments);
+export default function CommentSection({ ticketId }: CommentSectionProps) {
+  const { data: comments = [], isLoading, isError } = useGetCommentsQuery(ticketId);
+  const [createComment, { isLoading: isSending }] = useCreateCommentMutation();
   const [inputValue, setInputValue] = useState('');
+  const [sendError, setSendError] = useState<string | null>(null);
 
-  function handleSend() {
+  async function handleSend() {
     const trimmed = inputValue.trim();
-    if (!trimmed) return;
+    if (!trimmed || isSending) return;
 
-    const newComment: CommentData = {
-      id: Date.now(),
-      ticketId: comments[0]?.ticketId ?? 0,
-      authorName: 'You',
-      content: trimmed,
-      createdAt: new Date().toISOString(),
-    };
-
-    setComments((prev) => [...prev, newComment]);
-    setInputValue('');
+    setSendError(null);
+    try {
+      await createComment({ ticketId, message: trimmed }).unwrap();
+      setInputValue('');
+    } catch (error) {
+      const message =
+        typeof error === 'object' && error !== null && 'data' in error
+          ? String((error as { data: unknown }).data)
+          : 'Failed to send comment';
+      setSendError(message);
+    }
   }
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLTextAreaElement>) {
     if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault();
-      handleSend();
+      void handleSend();
     }
   }
 
   return (
     <div className={styles.wrapper}>
-      <button type="button" className={styles.loadPrevious}>
-        Load Previous Comments
-      </button>
-
       <div className={styles.commentList} role="list">
+        {isLoading && <p className={styles.empty}>Loading comments…</p>}
+        {isError && <p className={styles.empty}>Failed to load comments.</p>}
+        {!isLoading && !isError && comments.length === 0 && (
+          <p className={styles.empty}>No comments yet.</p>
+        )}
         {comments.map((comment) => (
           <div key={comment.id} role="listitem">
-            <Comment comment={comment} />
+            <Comment
+              comment={{
+                id: comment.id,
+                ticketId: comment.ticketId,
+                authorName: comment.createdByName,
+                content: comment.message,
+                createdAt: comment.createdAt,
+              }}
+            />
           </div>
         ))}
       </div>
+
+      {sendError && (
+        <p className={styles.empty} role="alert">
+          {sendError}
+        </p>
+      )}
 
       <div className={styles.inputRow}>
         <textarea
@@ -58,13 +77,14 @@ export default function CommentSection({ comments: initialComments }: CommentSec
           onKeyDown={handleKeyDown}
           rows={1}
           aria-label="Add a comment"
+          disabled={isSending}
         />
         <button
           type="button"
           className={styles.sendButton}
-          onClick={handleSend}
+          onClick={() => void handleSend()}
           aria-label="Send comment"
-          disabled={!inputValue.trim()}
+          disabled={!inputValue.trim() || isSending}
         >
           <svg
             width="18"

@@ -43,6 +43,6 @@ const tmsBaseQuery: BaseQueryFn<TmsBaseQueryArgs, unknown, TmsBaseQueryError> = 
 export const baseApi = createApi({
   reducerPath: 'api',
   baseQuery: tmsBaseQuery,
-  tagTypes: ['Ticket', 'Comment'],
+  tagTypes: ['Ticket', 'Comment', 'Attachment'],
   endpoints: () => ({}),
 });
