@@ -20,6 +20,8 @@ Next.js 16 App Router frontend for the Support Ticket Management system. Authent
 - [x] Profile page (`/user/me`)
 - [x] Live API integration with Zod validation and UI/API mappers
 
+See [acceptance-criteria.md](acceptance-criteria.md) for the full checklist.
+
 ## Technical highlights
 
 - **`tmsFetch`** — `'use server'` global interceptor; browser never calls the backend directly (no CORS)
@@ -27,11 +29,13 @@ Next.js 16 App Router frontend for the Support Ticket Management system. Authent
 - **Auth** — JWT in httpOnly cookie; user object only in Redux `authSlice`
 - **Zod** — request/response schemas in `src/types/`; `ticket-mappers.ts` for UPPERCASE API enums ↔ UI slugs and UUID ids
 - **RSC-first** — pages default to Server Components; Client leaves for interactive surfaces
-- **Cursor SDLC** — rules, prompts, and skills under `.cursor/` (see `tool-workflow.md`)
+- **Cursor SDLC** — rules, prompts, and skills under `.cursor/` (see [tool-workflow.md](tool-workflow.md))
+
+API surface: [api-contract.md](api-contract.md). Architecture: [design-notes.md](design-notes.md).
 
 ## Testing
 
-Per [`.cursor/skills/testing/SKILL.md`](.cursor/skills/testing/SKILL.md) and [`.cursor/skills/release/SKILL.md`](.cursor/skills/release/SKILL.md):
+Per [test-strategy.md](test-strategy.md), [`.cursor/skills/testing/SKILL.md`](.cursor/skills/testing/SKILL.md), and [`.cursor/skills/release/SKILL.md`](.cursor/skills/release/SKILL.md):
 
 ```bash
 npx tsc --noEmit
@@ -39,7 +43,7 @@ npm run lint
 npm run build
 ```
 
-Manual smoke:
+Manual smoke (record in [test-results.md](test-results.md)):
 
 - [ ] Unauthenticated `/tickets` redirects to login
 - [ ] Login sets httpOnly cookie; `/tickets` loads
@@ -48,7 +52,7 @@ Manual smoke:
 - [ ] Logout clears cookie and Redux user
 - [ ] No JWT in Redux or client-accessible storage
 
-No automated unit/E2E runner is configured yet.
+No automated unit/E2E runner is configured yet — see [tests/README.md](tests/README.md).
 
 ## Limitations / follow-ups
 
@@ -69,9 +73,11 @@ _Add screenshots before merge._
 | Doc | Purpose |
 |-----|---------|
 | [`tool-workflow.md`](tool-workflow.md) | How Cursor was used across milestones |
-| [`ai-prompts/`](ai-prompts/) | Curated session prompts |
-| [`tool-specific/cursor-workflow/`](tool-specific/cursor-workflow/) | Project context + feature spec |
+| [`ai-prompts/`](ai-prompts/) | Curated SDLC + milestone prompts |
+| [`requirements-analysis.md`](requirements-analysis.md) | Requirements |
+| [`acceptance-criteria.md`](acceptance-criteria.md) | Acceptance checklist |
 | [`reflection.md`](reflection.md) | Lessons learned |
 | [`final-ai-usage-summary.md`](final-ai-usage-summary.md) | Usage metrics |
+| [`review-fixes.md`](review-fixes.md) | Review remediations |
 
 Living Cursor config: [`.cursor/README.md`](.cursor/README.md).

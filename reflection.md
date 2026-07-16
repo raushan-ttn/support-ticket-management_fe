@@ -11,7 +11,7 @@ A Next.js 16 App Router frontend for support ticket management, integrated with 
 - Profile: `/user/me` via live `getMe`
 - Infrastructure: `tmsFetch` Server Action interceptor, RTK Query feature services, Zod validation, API ↔ UI mappers
 
-Work was sequenced through ten feature plans under [`.cursor/plans/`](.cursor/plans/). See [`tool-specific/cursor-workflow/spec.md`](tool-specific/cursor-workflow/spec.md) for the checklist and known gaps.
+Work was sequenced through ten feature plans under [`.cursor/plans/`](.cursor/plans/). Index: [implementation-plan.md](implementation-plan.md). Checklist and gaps: [acceptance-criteria.md](acceptance-criteria.md). Architecture: [design-notes.md](design-notes.md).
 
 ## AI strengths
 
@@ -19,12 +19,12 @@ Work was sequenced through ten feature plans under [`.cursor/plans/`](.cursor/pl
 - **Convention adherence** — always-applied rules kept RSC-by-default, `@/` imports, and `injectEndpoints` patterns consistent across milestones.
 - **Boilerplate and wiring** — RTK Query services, Zod schemas, SCSS modules, and MUI + react-hook-form forms were fast to scaffold once a plan existed.
 - **Architecture articulation** — the `tmsFetch` design (client → RTK → Server Action → backend) was clear enough to reuse for every endpoint.
-- **Debugging structure** — `/maintain` + debugging skill encouraged reproduce → classify → minimal fix (e.g. enum mappers instead of rewriting the UI).
+- **Debugging structure** — `/maintain` + debugging skill encouraged reproduce → classify → minimal fix (e.g. enum mappers instead of rewriting the UI). See [debugging-notes.md](debugging-notes.md).
 
 ## AI weaknesses
 
 - **API contract drift** — early UI used lowercase status/priority and numeric IDs; live Swagger used UPPERCASE enums and UUIDs. AI sometimes mirrored the UI layer until corrected with `ticket-mappers.ts`.
-- **Over-eager client boundaries** — tendency to mark whole pages `'use client'` “to be safe”; human review pushed the boundary down (RSC page + Client leaf).
+- **Over-eager client boundaries** — tendency to mark whole pages `'use client'` “to be safe”; human review pushed the boundary down (RSC page + Client leaf). See [review-fixes.md](review-fixes.md).
 - **Stale artifacts** — mock JSON and outdated plan frontmatter were not always cleaned up after live integration.
 - **Incomplete product polish** — header search and duration filters were easy to leave as UI-only without an explicit “wire or remove” gate.
 - **Invented endpoints** — without Swagger in context, AI could propose paths that did not match the backend; the endpoints update plan had to re-anchor on real docs.
@@ -32,11 +32,11 @@ Work was sequenced through ten feature plans under [`.cursor/plans/`](.cursor/pl
 ## Validation approach
 
 1. **Automated gates** — `npx tsc --noEmit`, `npm run lint`, `npm run build` (per [`.cursor/skills/release/SKILL.md`](.cursor/skills/release/SKILL.md)).
-2. **Manual E2E** — login, list, filter, detail, comment, create, status/assign, logout (per [`.cursor/skills/testing/SKILL.md`](.cursor/skills/testing/SKILL.md)).
+2. **Manual E2E** — login, list, filter, detail, comment, create, status/assign, logout (per [test-strategy.md](test-strategy.md)).
 3. **Auth checks** — cookie httpOnly, no token in Redux, unauthenticated `/tickets` redirect, no browser→backend direct calls.
-4. **`/review`** — convention and security findings against rules before treating a milestone as done.
+4. **`/review`** — convention and security findings against rules before treating a milestone as done ([code-review-notes.md](code-review-notes.md)).
 
-No automated unit/E2E runner is configured yet — that remains a deliberate gap.
+No automated unit/E2E runner is configured yet — that remains a deliberate gap ([tests/README.md](tests/README.md)).
 
 ## Reusable artifacts worth keeping
 

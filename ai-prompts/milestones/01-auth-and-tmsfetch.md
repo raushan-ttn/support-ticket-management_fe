@@ -18,8 +18,8 @@ Then add an email/password login page matching the TTN design. Proxy backend cal
 
 Plans produced and implemented:
 
-- [`.cursor/plans/tmsfetch_global_interceptor_b48c708c.plan.md`](../.cursor/plans/tmsfetch_global_interceptor_b48c708c.plan.md)
-- [`.cursor/plans/login_page_+_route_guard_f355fa26.plan.md`](../.cursor/plans/login_page_+_route_guard_f355fa26.plan.md)
+- [`.cursor/plans/tmsfetch_global_interceptor_b48c708c.plan.md`](../../.cursor/plans/tmsfetch_global_interceptor_b48c708c.plan.md)
+- [`.cursor/plans/login_page_+_route_guard_f355fa26.plan.md`](../../.cursor/plans/login_page_+_route_guard_f355fa26.plan.md)
 
 Key artifacts: `tmsFetch`, `setAuthCookieAction` / `logoutAction`, `LoginForm` + `useLoginMutation`, `AuthWrapper` in tickets layout.
 

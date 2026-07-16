@@ -21,9 +21,9 @@ Add URL-based status filtering (`/tickets`, `/tickets/status/[status]` for open 
 
 Plans produced and implemented:
 
-- [`.cursor/plans/dashboardwrapper_layout_c7e3d94d.plan.md`](../.cursor/plans/dashboardwrapper_layout_c7e3d94d.plan.md)
-- [`.cursor/plans/my_tickets_list_ui_a6752af2.plan.md`](../.cursor/plans/my_tickets_list_ui_a6752af2.plan.md)
-- [`.cursor/plans/my_tickets_url_routing_572c1a9f.plan.md`](../.cursor/plans/my_tickets_url_routing_572c1a9f.plan.md)
+- [`.cursor/plans/dashboardwrapper_layout_c7e3d94d.plan.md`](../../.cursor/plans/dashboardwrapper_layout_c7e3d94d.plan.md)
+- [`.cursor/plans/my_tickets_list_ui_a6752af2.plan.md`](../../.cursor/plans/my_tickets_list_ui_a6752af2.plan.md)
+- [`.cursor/plans/my_tickets_url_routing_572c1a9f.plan.md`](../../.cursor/plans/my_tickets_url_routing_572c1a9f.plan.md)
 
 Key artifacts: `DashboardWrapper`, `TicketsPage`, status dynamic route, `src/types/ticket.ts` status helpers, mock data under `src/data/` (later replaced by live API).
 
