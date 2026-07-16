@@ -7,7 +7,7 @@
 - JWT in httpOnly cookie; role expected as `ADMIN` | `AGENT`
 - Existing `DashboardWrapper` / `Sidebar`
 - `/build` for nav; `/review` + `/release` skills for verification checklists
-- [`.cursor/skills/testing/SKILL.md`](../.cursor/skills/testing/SKILL.md) and [`.cursor/skills/release/SKILL.md`](../.cursor/skills/release/SKILL.md)
+- [`.cursor/skills/testing/SKILL.md`](../../.cursor/skills/testing/SKILL.md) and [`.cursor/skills/release/SKILL.md`](../../.cursor/skills/release/SKILL.md)
 
 ## Prompt (paraphrased)
 
@@ -19,7 +19,7 @@ After feature work, run convention/security review and the release checklist (ty
 
 Plan produced and implemented:
 
-- [`.cursor/plans/role-based_sidebar_nav_66b03f20.plan.md`](../.cursor/plans/role-based_sidebar_nav_66b03f20.plan.md)
+- [`.cursor/plans/role-based_sidebar_nav_66b03f20.plan.md`](../../.cursor/plans/role-based_sidebar_nav_66b03f20.plan.md)
 
 Key artifacts: `getAuthRoleFromCookie` in `global-helper.ts`, sidebar nav JSON + Zod types, async `DashboardWrapper` passing role, `/user/me` route + profile wiring (profile live data via API integration).
 

@@ -46,22 +46,24 @@ Approximate share of AI-assisted effort by SDLC phase. Replace with your measure
 | Category | Count (approx.) | Location |
 |----------|-----------------|----------|
 | Feature plans | 10 | `.cursor/plans/*.plan.md` |
-| SDLC prompts | 6 | `.cursor/prompts/` (`plan`, `design`, `build`, `review`, `release`, `maintain`) |
+| SDLC prompts (living) | 6 | `.cursor/prompts/` (`plan`, `design`, `build`, `review`, `release`, `maintain`) |
 | Personas | 5 | `.cursor/prompts/personas/` |
 | Rules | 3 | `.cursor/rules/*.mdc` |
 | Skills | 8 | `.cursor/skills/*/SKILL.md` |
-| Curated assessment prompts | 5 | `ai-prompts/` |
-| Cursor workflow briefs | 2 | `tool-specific/cursor-workflow/` |
+| Curated assessment prompts (SDLC) | 7 | `ai-prompts/{planning,design,implementation,testing,debugging,code-review,documentation}.md` |
+| Curated milestone prompts | 5 | `ai-prompts/milestones/` |
+| Assessment root docs | ~17 | root `*.md` (requirements, acceptance, design, api-contract, etc.) |
+| Cursor workflow briefs | 2 | `tool-specific/cursor-workflow/` (pointers) |
 
 ## Prompts that worked best vs needed correction
 
 | Curated file | Worked well | Needed heavy correction |
 |--------------|-------------|-------------------------|
-| [`01-auth-and-tmsfetch.md`](ai-prompts/01-auth-and-tmsfetch.md) | Interceptor + cookie auth architecture | Login path evolved (Server Action vs RTK mutation) |
-| [`02-dashboard-and-tickets-ui.md`](ai-prompts/02-dashboard-and-tickets-ui.md) | Shell + list UI from design | Status route shape; search left unwired |
-| [`03-api-endpoints-and-integration.md`](ai-prompts/03-api-endpoints-and-integration.md) | End-to-end live wiring plan | Enum casing, UUIDs, field names vs first draft |
-| [`04-ticket-detail-and-comments.md`](ai-prompts/04-ticket-detail-and-comments.md) | Component decomposition | Mock→live cutover details |
-| [`05-role-nav-and-review.md`](ai-prompts/05-role-nav-and-review.md) | JSON-driven nav by role | Cookie/JWT decode edge cases |
+| [`milestones/01-auth-and-tmsfetch.md`](ai-prompts/milestones/01-auth-and-tmsfetch.md) | Interceptor + cookie auth architecture | Login path evolved (Server Action vs RTK mutation) |
+| [`milestones/02-dashboard-and-tickets-ui.md`](ai-prompts/milestones/02-dashboard-and-tickets-ui.md) | Shell + list UI from design | Status route shape; search left unwired |
+| [`milestones/03-api-endpoints-and-integration.md`](ai-prompts/milestones/03-api-endpoints-and-integration.md) | End-to-end live wiring plan | Enum casing, UUIDs, field names vs first draft |
+| [`milestones/04-ticket-detail-and-comments.md`](ai-prompts/milestones/04-ticket-detail-and-comments.md) | Component decomposition | Mock→live cutover details |
+| [`milestones/05-role-nav-and-review.md`](ai-prompts/milestones/05-role-nav-and-review.md) | JSON-driven nav by role | Cookie/JWT decode edge cases |
 
 ## Where AI added the most value
 
@@ -81,4 +83,6 @@ Before external submission, confirm:
 
 - [ ] Time-split percentages filled with real estimates
 - [ ] `ai-prompts/` contains no credentials, tokens, or PII
-- [ ] Known gaps in `spec.md` still match the codebase
+- [ ] Known gaps in [acceptance-criteria.md](acceptance-criteria.md) still match the codebase
+- [ ] [candidate-info.md](candidate-info.md) filled
+- [ ] [test-results.md](test-results.md) recorded

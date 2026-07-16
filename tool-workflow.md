@@ -1,8 +1,8 @@
 # Tool Workflow — Cursor on fe-nextjs
 
-How Cursor was used to plan, build, review, and maintain this Next.js frontend.
+How **Cursor** was used to plan, build, review, and maintain this Next.js frontend.
 
-Living Cursor configuration: [`.cursor/README.md`](.cursor/README.md).
+Living Cursor configuration: [`.cursor/README.md`](.cursor/README.md). Assessment doc index: [README.md](README.md).
 
 ## Tool and setup
 
@@ -11,6 +11,14 @@ Living Cursor configuration: [`.cursor/README.md`](.cursor/README.md).
 | Primary tool | Cursor (Agent / Plan / chat with project rules) |
 | Project config | `.cursor/rules/`, `.cursor/prompts/`, `.cursor/skills/`, `.cursor/plans/` |
 | Stack context | Always-applied `core-architecture.mdc`; glob-attached `code-plan.mdc` and `performance-security.mdc` |
+
+### Assessment docs vs `.cursor/` living config
+
+| Layer | Role |
+|-------|------|
+| Root `*.md` assessment files | Submission narrative (requirements, acceptance, reflection, etc.) |
+| [`ai-prompts/`](ai-prompts/) | Curated prompt reconstructions (SDLC + milestones) |
+| [`.cursor/`](.cursor/) | What Cursor actually loads day-to-day — **source of truth for agent behavior** |
 
 ### `.cursor/` layout
 
@@ -45,7 +53,7 @@ From [`.cursor/README.md`](.cursor/README.md):
 
 1. **Rules auto-attach** — `core-architecture` always in context; other rules by file glob when editing forms, services, app routes.
 2. **Prompts `@`-include personas + skills** — e.g. `/build` loads Implementer + implementation checklist (types → service → RSC/CC → page).
-3. **Feature plans in `.cursor/plans/`** — approved plans become the source of truth for a milestone; implementation follows the plan file.
+3. **Feature plans in `.cursor/plans/`** — approved plans become the source of truth for a milestone; implementation follows the plan file. Index: [implementation-plan.md](implementation-plan.md).
 4. **Code as context** — `@`-mention services, types, and components rather than pasting secrets or full env files.
 
 ## Per-milestone AI usage
@@ -63,7 +71,7 @@ From [`.cursor/README.md`](.cursor/README.md):
 | 9 | Live API integration | `/build`, `/review` | `api_endpoints_ui_integration_a1e8677a` | Zod + mappers; replace mocks |
 | 10 | Create ticket fields | `/build` | `create_ticket_form_fields_2c0b62c8` | Type/sub-type + upload UX |
 
-Curated session prompts: [`ai-prompts/`](ai-prompts/).
+Curated session prompts: [`ai-prompts/`](ai-prompts/) (SDLC files + [`ai-prompts/milestones/`](ai-prompts/milestones/)).
 
 ## What AI did vs human
 
@@ -87,7 +95,9 @@ Curated session prompts: [`ai-prompts/`](ai-prompts/).
 | Doc | Role |
 |-----|------|
 | [`.cursor/README.md`](.cursor/README.md) | Living Cursor config |
-| [`tool-specific/cursor-workflow/project-context.md`](tool-specific/cursor-workflow/project-context.md) | One-page agent briefing |
-| [`tool-specific/cursor-workflow/spec.md`](tool-specific/cursor-workflow/spec.md) | Features + known gaps |
-| [`reflection.md`](reflection.md) | Lessons learned |
-| [`final-ai-usage-summary.md`](final-ai-usage-summary.md) | Structured usage metrics |
+| [design-notes.md](design-notes.md) | Architecture ADRs |
+| [requirements-analysis.md](requirements-analysis.md) / [acceptance-criteria.md](acceptance-criteria.md) | Spec + checklist |
+| [debugging-notes.md](debugging-notes.md) / [review-fixes.md](review-fixes.md) | Issues and remediations |
+| [reflection.md](reflection.md) | Lessons learned |
+| [final-ai-usage-summary.md](final-ai-usage-summary.md) | Structured usage metrics |
+| [tool-specific/cursor-workflow/](tool-specific/cursor-workflow/) | Short pointers into the docs above |

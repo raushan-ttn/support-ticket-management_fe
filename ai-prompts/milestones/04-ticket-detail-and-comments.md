@@ -19,8 +19,8 @@ Add required cascading Type / Sub-Type selects and improve screenshot upload UX 
 
 Plans produced and implemented:
 
-- [`.cursor/plans/ticket_detail_page_ui_e0629c33.plan.md`](../.cursor/plans/ticket_detail_page_ui_e0629c33.plan.md)
-- [`.cursor/plans/create_ticket_form_fields_2c0b62c8.plan.md`](../.cursor/plans/create_ticket_form_fields_2c0b62c8.plan.md)
+- [`.cursor/plans/ticket_detail_page_ui_e0629c33.plan.md`](../../.cursor/plans/ticket_detail_page_ui_e0629c33.plan.md)
+- [`.cursor/plans/create_ticket_form_fields_2c0b62c8.plan.md`](../../.cursor/plans/create_ticket_form_fields_2c0b62c8.plan.md)
 
 (Live wiring of detail/comments/create also covered under the API integration plan.)
 

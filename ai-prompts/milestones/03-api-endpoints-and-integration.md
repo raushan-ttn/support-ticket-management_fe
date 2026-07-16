@@ -19,8 +19,8 @@ Then wire the complete `API_ENDPOINTS` catalog through RTK Query into all ticket
 
 Plans produced and implemented:
 
-- [`.cursor/plans/update_api_endpoints_d6611a0d.plan.md`](../.cursor/plans/update_api_endpoints_d6611a0d.plan.md)
-- [`.cursor/plans/api_endpoints_ui_integration_a1e8677a.plan.md`](../.cursor/plans/api_endpoints_ui_integration_a1e8677a.plan.md)
+- [`.cursor/plans/update_api_endpoints_d6611a0d.plan.md`](../../.cursor/plans/update_api_endpoints_d6611a0d.plan.md)
+- [`.cursor/plans/api_endpoints_ui_integration_a1e8677a.plan.md`](../../.cursor/plans/api_endpoints_ui_integration_a1e8677a.plan.md)
 
 Key artifacts: expanded `API_ENDPOINTS`, Zod schemas in `src/types/`, `ticket-mappers.ts`, live list/detail/comments/create/profile, status + assign mutations, `attachment-api` registration.
 
