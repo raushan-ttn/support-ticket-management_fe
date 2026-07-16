@@ -31,3 +31,10 @@ Key artifacts: `TicketDetailPage`, `CommentSection`, `CreateTicketForm` with `ti
 - Detail page moved from mock JSON to `useGetTicketByIdQuery` with string UUID params (no `Number(id)`).
 - Comments switched from local optimistic mock seed to `useGetCommentsQuery` + `useCreateCommentMutation`.
 - Type/sub-type pair validated with Zod `refine`; sub-type resets when type changes.
+
+## Related
+
+- [ai-prompts/README.md](../README.md) — full prompt index
+- [implementation-plan.md](../../implementation-plan.md) — milestone order
+- [api-contract.md](../../api-contract.md) — comment + attachment endpoints
+- [data-model.md](../../data-model.md) — `CommentRow` + `AttachmentRow` shapes

@@ -38,3 +38,6 @@ Living Cursor config (what agents actually load): [.cursor/README.md](../.cursor
 - [tool-workflow.md](../tool-workflow.md)
 - [implementation-plan.md](../implementation-plan.md)
 - [final-ai-usage-summary.md](../final-ai-usage-summary.md)
+- [requirements-analysis.md](../requirements-analysis.md)
+- [acceptance-criteria.md](../acceptance-criteria.md)
+- [design-notes.md](../design-notes.md)

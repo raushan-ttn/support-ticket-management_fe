@@ -30,3 +30,10 @@ Review/release used project skills rather than a separate plan file.
 - Nav config path settled on data/constants JSON loaded by role key.
 - Logout uses `logoutAction` + Redux `clearCredentials` + redirect to `/`.
 - Manual E2E remains the verification path — no automated test runner yet.
+
+## Related
+
+- [ai-prompts/README.md](../README.md) — full prompt index
+- [implementation-plan.md](../../implementation-plan.md) — milestone order
+- [code-review-notes.md](../../code-review-notes.md) — review findings from this milestone
+- [review-fixes.md](../../review-fixes.md) — fixed vs deferred items

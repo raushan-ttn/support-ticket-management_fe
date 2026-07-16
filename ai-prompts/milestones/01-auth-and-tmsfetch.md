@@ -28,3 +28,9 @@ Key artifacts: `tmsFetch`, `setAuthCookieAction` / `logoutAction`, `LoginForm` +
 - Login evolved from a pure Server Action `loginAction` fetch toward RTK Query `useLoginMutation` → `tmsFetch` (skipAuth) → `setAuthCookieAction` on success (aligned with the interceptor plan).
 - Early login plan frontmatter may still list todos as `pending`; later work completed the same features.
 - Cookie name / JWT role decoding refined when role-based sidebar was added.
+
+## Related
+
+- [ai-prompts/README.md](../README.md) — full prompt index
+- [implementation-plan.md](../../implementation-plan.md) — milestone order
+- [design-notes.md](../../design-notes.md) — `tmsFetch` ADR

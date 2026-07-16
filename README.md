@@ -107,6 +107,7 @@ See [`.cursor/rules/`](.cursor/rules/) and [`.cursor/README.md`](.cursor/README.
 | [reflection.md](reflection.md) | Lessons learned |
 | [final-ai-usage-summary.md](final-ai-usage-summary.md) | AI usage metrics |
 | [ai-prompts/](ai-prompts/) | SDLC + milestone curated prompts |
+| [tool-specific/cursor-workflow/](tool-specific/cursor-workflow/) | Short pointer files for Cursor agents |
 | [tests/](tests/) | Placeholder — no automated tests yet |
 
 Living Cursor configuration: [`.cursor/README.md`](.cursor/README.md) (rules, prompts, skills, plans).

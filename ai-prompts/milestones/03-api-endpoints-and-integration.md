@@ -30,3 +30,10 @@ Key artifacts: expanded `API_ENDPOINTS`, Zod schemas in `src/types/`, `ticket-ma
 - Create-ticket inline Zod (lowercase priority, short title max) replaced with shared `createTicketSchema`.
 - Assign UI may use an interim UUID input if no user-directory endpoint is available.
 - Orphan mock JSON files may remain on disk after imports were removed — cleanup optional.
+
+## Related
+
+- [ai-prompts/README.md](../README.md) — full prompt index
+- [implementation-plan.md](../../implementation-plan.md) — milestone order
+- [api-contract.md](../../api-contract.md) — endpoint + schema reference
+- [debugging-notes.md](../../debugging-notes.md) — enum/UUID fixes

@@ -36,11 +36,11 @@ Document a decision or convention in the right place:
 
 | Type | Location |
 |------|----------|
-| Project-wide conventions | `CLAUDE.md` |
+| Project-wide conventions | `.cursor/README.md` · `.cursor/rules/core-architecture.mdc` |
 | AI coding rules | `.cursor/rules/*.mdc` |
-| Architecture decisions | `.cursor/plans/[feature].md` or `docs/adr/` |
+| Architecture decisions | `.cursor/plans/[feature].md` or `design-notes.md` (ADR sections) |
 | Component/hook API | Inline — one short line only when non-obvious |
-| New env var / npm script | `CLAUDE.md` (+ `.env.example` for env) |
+| New env var / npm script | `README.md` (Getting Started / Scripts) + `.env.example` |
 
 - **Inline comments:** default none; add only when the WHY is non-obvious (hidden constraint, workaround, invariant); one line; never reference task/ticket.
 - **ADR template:** `Title · Date · Status · Context · Decision · Consequences`.

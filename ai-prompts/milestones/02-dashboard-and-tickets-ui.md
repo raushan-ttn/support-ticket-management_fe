@@ -32,3 +32,9 @@ Key artifacts: `DashboardWrapper`, `TicketsPage`, status dynamic route, `src/typ
 - Status routing settled on `/tickets/status/[status]` to avoid conflicting with `/tickets/[id]`.
 - Header search UI shipped; wiring to the live list query deferred (still a known gap).
 - Mock JSON remained until the API integration milestone.
+
+## Related
+
+- [ai-prompts/README.md](../README.md) — full prompt index
+- [implementation-plan.md](../../implementation-plan.md) — milestone order
+- [ui-flow.md](../../ui-flow.md) — routes and user journeys

@@ -25,12 +25,12 @@ Produce documentation that is accurate, durable, and actionable — not verbose.
 
 | Type | Location |
 |------|----------|
-| Project-wide conventions | `CLAUDE.md` (project root) |
+| Project-wide conventions | `.cursor/README.md` · `.cursor/rules/core-architecture.mdc` |
 | AI coding rules | `.cursor/rules/{core-architecture,code-plan,performance-security}.mdc` |
-| Architecture decisions | `.cursor/plans/[feature].md` or `docs/adr/` |
+| Architecture decisions | `.cursor/plans/[feature].md` or `design-notes.md` (ADR sections) |
 | Component/hook API | Inline — one short line only when non-obvious |
 | PR context | PR description (not code comments) |
-| Env vars and scripts | `CLAUDE.md` + `.env.example` |
+| Env vars and scripts | `README.md` (Getting Started / Scripts) + `.env.example` |
 
 ---
 
@@ -65,7 +65,7 @@ const [createComment] = useCreateCommentMutation();
 
 ## Architecture Decision Record (ADR)
 
-Use for decisions with significant trade-offs. Place in `.cursor/plans/` or `docs/adr/`.
+Use for decisions with significant trade-offs. Place in `.cursor/plans/` or `design-notes.md`.
 
 ```markdown
 # ADR: [Short Title]
@@ -93,7 +93,7 @@ What becomes easier. What becomes harder or limited.
 ## Environment Variable Documentation
 
 When adding a new environment variable:
-1. Add to `CLAUDE.md` → Environment Variables section
+1. Add to `README.md` → Getting Started / Scripts section + `.env.example`
 2. Add to `.env.example` with a placeholder value:
    ```
    NEXT_PUBLIC_API_BASE_URL=http://localhost:8000/api
